@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Employee Management System</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">EMS</span>
+      <span class="brand-name">Employee Management System</span>
+    </div>
+    <nav class="main-nav">
+      <a href="#register" class="nav-link">Register</a>
+      <a href="#directory" class="nav-link">Directory</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Employee Registration -->
+    <section id="register" class="panel">
+      <article>
+        <header class="panel-header">
+          <h2>Add Employee</h2>
+          <p class="panel-sub">Fields marked * are required.</p>
+        </header>
+
+        <form id="employee-form" novalidate>
+          <input type="hidden" id="employee-id" />
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" name="name" placeholder="e.g. Asha Rao" required minlength="2" />
+              <small class="error-msg" data-for="name"></small>
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="e.g. asha@company.com" required />
+              <small class="error-msg" data-for="email"></small>
+            </div>
+
+            <div class="field">
+              <label for="department">Department *</label>
+              <select id="department" name="department" required>
+                <option value="" disabled selected>Select department</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Sales">Sales</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Human Resources">Human Resources</option>
+                <option value="Finance">Finance</option>
+                <option value="Support">Support</option>
+              </select>
+              <small class="error-msg" data-for="department"></small>
+            </div>
+
+            <div class="field">
+              <label for="position">Position *</label>
+              <input type="text" id="position" name="position" placeholder="e.g. Frontend Developer" required minlength="2" />
+              <small class="error-msg" data-for="position"></small>
+            </div>
+
+            <div class="field">
+              <label for="salary">Salary (₹) *</label>
+              <input type="number" id="salary" name="salary" placeholder="e.g. 55000" required min="1" step="0.01" />
+              <small class="error-msg" data-for="salary"></small>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submit-btn" class="btn btn-primary">Add Employee</button>
+            <button type="reset" id="reset-btn" class="btn btn-ghost">Reset</button>
+          </div>
+        </form>
+      </article>
+    </section>
+
+    <!-- Search & Filter -->
+    <section id="directory" class="panel">
+      <article>
+        <header class="panel-header">
+          <h2>Employee Directory</h2>
+          <p class="panel-sub"><span id="result-count">0</span> employee(s) found</p>
+        </header>
+
+        <div class="filter-bar">
+          <div class="field">
+            <label for="search-name">Search by name</label>
+            <input type="text" id="search-name" placeholder="Type a name..." />
+          </div>
+          <div class="field">
+            <label for="filter-department">Filter by department</label>
+            <select id="filter-department">
+              <option value="">All departments</option>
+            </select>
+          </div>
+          <button id="clear-filters" class="btn btn-ghost">Clear</button>
+        </div>
+
+        <div class="table-wrapper">
+          <table id="employee-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Position</th>
+                <th>Salary</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="employee-table-body">
+              <!-- Rows injected by script.js -->
+            </tbody>
+          </table>
+          <p id="empty-state" class="empty-state" hidden>No employees to show yet.</p>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Employee Management System — Built with HTML, CSS &amp; JavaScript.</p>
+  </footer>
+
+  <!-- Seed data lives here, separate from app logic -->
+  <script src="data/employees.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
